@@ -128,15 +128,16 @@ let rec incrementWithJoltage (bank:int array,currentMin:int option) step joltage
 let part2 data=
     seq{
     for _,buttons,joltage in parseLines data do
-        seq{
-        let bank=Array.zeroCreate buttons.Length
-        let mutable currentMin=None
-        while true do
-            currentMin<-incrementWithJoltage (bank,currentMin) 0 joltage buttons
-            currentMin }
-        |>Seq.takeWhile _.IsSome
-        |>Seq.min
-        |>Option.get
+        let result=
+            seq{
+            let bank=Array.zeroCreate buttons.Length
+            let mutable currentMin=None
+            while true do
+                currentMin<-incrementWithJoltage (bank,currentMin) 0 joltage buttons
+                currentMin }
+            |>Seq.takeWhile _.IsSome
+            |>Seq.min
+        match result with None -> failwith "No solution" | Some r->r
     } |>Seq.sum
 
 

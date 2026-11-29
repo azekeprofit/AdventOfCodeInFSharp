@@ -40,7 +40,7 @@ let normalize (coord:point->int64) (a,b) =
 // cross line doesn't move on this axis
 
 let crosses rect (point1,point2)=
-    let vertical=(x point1)=(x point2)
+    let vertical=x point1=x point2
     let equalAxis=if vertical then x else y
     let movingAxis=if vertical then y else x
 
