@@ -52,15 +52,15 @@ let parseLines data=seq{
         | _ -> failwith "Wrong input data" }
 
 
-let rec increment bank step dontCarry maxDepth=
+let rec increment bank step maxDigit maxDepth=
     if step>=maxDepth then false else
         let digit=bank|>Array.item step
-        if dontCarry bank step then 
+        if digit<maxDigit then
             bank[step]<-digit+1
             true
-        else 
+        else
             bank[step]<-0
-            increment bank (step+1) dontCarry maxDepth
+            increment bank (step+1) maxDigit maxDepth
 
 
 let checkDisplay bank binary target=
@@ -72,47 +72,69 @@ let checkDisplay bank binary target=
         else acc,bits,pos+1) (0,0,0)
     if result=target then bits }
 
-let findMinimal buttons target carryCondition=
-    let binary=
-        buttons
-        |>Seq.map(
-            Seq.map(pown 2)
-            >>Seq.sum)
-        |>Seq.toArray
-                        
-    let bank=Array.zeroCreate binary.Length
-    seq{
-    while increment bank 0 carryCondition binary.Length do
-        yield! checkDisplay bank binary target }
-    |>Seq.min
-
 let part1 data=
     seq{
     for target,buttons,_ in parseLines data do
-        findMinimal buttons target (fun bank step->bank[step]<=1)
+        let binary=
+            buttons
+            |>Seq.map(
+                Seq.map(pown 2)
+                >>Seq.sum)
+            |>Seq.toArray
+
+        let bank=Array.zeroCreate binary.Length
+        seq{
+        while increment bank 0 1 binary.Length do
+            yield! checkDisplay bank binary target }
+        |>Seq.min
     }|>Seq.sum
+
+type joltageCheckResult=Overjoltage | JustRight | Underjoltage
 
 let checkJoltage bank joltage buttons=
     let sums=joltage|>Array.length|>Array.zeroCreate
-    
-    bank
-    |>Seq.mapi(fun i digit->
-        if digit=0 then false else
-        buttons
-        |>Array.item i
-        |>Array.map(fun pos->
-            let newJoltage=sums[pos]+digit
-            sums[pos]<-newJoltage
-            newJoltage>joltage[pos])
-        |>Seq.exists id)
-    |>Seq.exists id
-    |>not
-    
-let part2 data=
+
     seq{
-    for target,buttons,joltage in parseLines data do
-        findMinimal buttons target (fun bank _->checkJoltage bank joltage buttons)
-    }|>Seq.sum
+        for i in 0..Array.length bank-1 do
+            let digit=bank|>Array.item i
+            if digit<>0 then
+                let button=buttons|>Array.item i
+                for pos in 0..Array.length button-1 do
+                    let bPos=button[pos]
+                    let newDigit=sums[bPos]+digit
+                    sums[bPos]<-newDigit
+                    if newDigit>joltage[bPos] then
+                        printfn "%A" bank
+                        printfn "%A" sums
+                        printfn "--"
+                        Overjoltage
+        if sums=joltage then JustRight else Underjoltage
+    } |>Seq.item 0
+
+let rec incrementWithJoltage bank step joltage buttons=
+    // printfn "%A" bank
+    let digit=bank|>Array.item step
+    match checkJoltage bank joltage buttons with
+        | Underjoltage ->
+            bank[step]<-digit+1
+            incrementWithJoltage bank 0 joltage buttons
+        | Overjoltage ->
+            bank[step]<-0
+            let nextStep=step+1
+            if nextStep>=(buttons|>Array.length) then None else
+                bank[nextStep]<-bank[nextStep]+1
+                incrementWithJoltage bank nextStep joltage buttons
+        | JustRight ->
+            Some(bank|>Array.sum)
+
+let part2 data=
+        seq{
+        for _,buttons,joltage in parseLines data do
+            let bank=Array.zeroCreate buttons.Length
+            match incrementWithJoltage bank 0 joltage buttons with
+                | None -> failwith "Solution not found"
+                | Some min -> min
+        } |>Seq.sum
 
 
 let Puzzle()=
