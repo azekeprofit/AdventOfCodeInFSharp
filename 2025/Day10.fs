@@ -91,50 +91,53 @@ let part1 data=
 
 type joltageCheckResult=Overjoltage | JustRight | Underjoltage
 
-let checkJoltage bank joltage buttons=
+let calcJoltage bank joltage buttons currentMin=
     let sums=joltage|>Array.length|>Array.zeroCreate
 
     seq{
-        for i in 0..Array.length bank-1 do
+        match currentMin with
+        | Some min when Array.sum bank>min -> None
+        | _ ->
+            for i in 0..Array.length bank-1 do
             let digit=bank|>Array.item i
             if digit<>0 then
                 let button=buttons|>Array.item i
                 for pos in 0..Array.length button-1 do
                     let bPos=button[pos]
                     let newDigit=sums[bPos]+digit
+                    if newDigit>joltage[bPos] then None
                     sums[bPos]<-newDigit
-                    if newDigit>joltage[bPos] then
-                        printfn "%A" bank
-                        printfn "%A" sums
-                        printfn "--"
-                        Overjoltage
-        if sums=joltage then JustRight else Underjoltage
-    } |>Seq.item 0
+        Some sums
+    }|>Seq.item 0
 
-let rec incrementWithJoltage bank step joltage buttons=
-    // printfn "%A" bank
-    let digit=bank|>Array.item step
-    match checkJoltage bank joltage buttons with
-        | Underjoltage ->
-            bank[step]<-digit+1
-            incrementWithJoltage bank 0 joltage buttons
-        | Overjoltage ->
-            bank[step]<-0
-            let nextStep=step+1
-            if nextStep>=(buttons|>Array.length) then None else
-                bank[nextStep]<-bank[nextStep]+1
-                incrementWithJoltage bank nextStep joltage buttons
-        | JustRight ->
-            Some(bank|>Array.sum)
+let rec incrementWithJoltage (bank:int array,currentMin:int option) step joltage buttons=
+    if step>=(buttons|>Array.length) then None else
+        bank[step]<-bank[step]+1
+        match calcJoltage bank joltage buttons currentMin with
+            | Some sums ->
+                if sums=joltage then
+                    let result=Array.sum bank
+                    printfn "%A %i" bank result
+                    match currentMin with None -> Some result | Some oldMin -> Some(min oldMin result)
+                else
+                    incrementWithJoltage (bank,currentMin) 0 joltage buttons
+            | None ->
+                bank[step]<-0
+                incrementWithJoltage (bank,currentMin) (step+1) joltage buttons
 
 let part2 data=
+    seq{
+    for _,buttons,joltage in parseLines data do
         seq{
-        for _,buttons,joltage in parseLines data do
-            let bank=Array.zeroCreate buttons.Length
-            match incrementWithJoltage bank 0 joltage buttons with
-                | None -> failwith "Solution not found"
-                | Some min -> min
-        } |>Seq.sum
+        let bank=Array.zeroCreate buttons.Length
+        let mutable currentMin=None
+        while true do
+            currentMin<-incrementWithJoltage (bank,currentMin) 0 joltage buttons
+            currentMin }
+        |>Seq.takeWhile _.IsSome
+        |>Seq.min
+        |>Option.get
+    } |>Seq.sum
 
 
 let Puzzle()=

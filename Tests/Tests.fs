@@ -23,7 +23,7 @@ let ``2025 day 01 part 2 wraparound`` () =
 [<Fact>]
 let ``2025 day 01 part 2`` () =
     Assert.Equal(Day1Year2025.part2 Day1Year2025Inputs.data, 5831)
-    
+
 [<Fact>]
 let ``2025 day 02 part 1`` () =
     Assert.Equal(Day2Year2025.part1 Day2Year2025Inputs.data, 28844599675I)
@@ -31,8 +31,8 @@ let ``2025 day 02 part 1`` () =
 [<Fact>]
 let ``2025 day 02 part 2`` () =
     Assert.Equal(Day2Year2025.part2 Day2Year2025Inputs.data, 48778605167I)
-    
-    
+
+
 [<Fact>]
 let ``2025 day 03 part 1 example`` () =
     Assert.Equal(Day3Year2025.part1 Day3Year2025Inputs.example, 357)
@@ -145,7 +145,7 @@ let ``2025 day 08 part 1`` () =
 [<Fact>]
 let ``2025 day 08 part 2 example`` () =
     Assert.Equal(Day8Year2025.part2 Day8Year2025Inputs.example, 25272)
-    
+
 [<Fact>]
 let ``2025 day 08 part 2`` () =
     Assert.Equal(Day8Year2025.part2 Day8Year2025Inputs.data, 8361881885L)
@@ -160,11 +160,11 @@ let ``2025 day 09 part 1 input validation`` () =
 let ``2025 day 09 part 1 example`` () =
     Assert.Equal(Day9Year2025.part1 Day9Year2025Inputs.example, 50)
 
-    
+
 [<Fact>]
 let ``2025 day 09 part 1`` () =
     Assert.Equal(Day9Year2025.part1 Day9Year2025Inputs.data, 4781377701L)
-    
+
 [<Fact>]
 let ``2025 day 09 part 2 example`` () =
     Assert.Equal(Day9Year2025.part2 Day9Year2025Inputs.example, 24L)
@@ -183,7 +183,7 @@ let ``2025 day 10 input validation: list number doesn't correspond`` () =
 
 [<Fact>]
 let ``2025 day 10 input validation: empty list`` () =
-    Assert.Throws<Exception>(fun ()-> Day10Year2025.part1 Day10Year2025Inputs.inputValidation3:>obj)    
+    Assert.Throws<Exception>(fun ()-> Day10Year2025.part1 Day10Year2025Inputs.inputValidation3:>obj)
 
 [<Fact>]
 let ``2025 day 10 part 1 example`` () =
@@ -192,3 +192,8 @@ let ``2025 day 10 part 1 example`` () =
 [<Fact>]
 let ``2025 day 10 part 1`` () =
     Assert.Equal(Day10Year2025.part1 Day10Year2025Inputs.data, 415)
+
+
+[<Fact>]
+let ``2025 day 10 part 2 example`` () =
+    Assert.Equal(Day10Year2025.part2 Day10Year2025Inputs.example, 33)
