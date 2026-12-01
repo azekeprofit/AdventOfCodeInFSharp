@@ -89,41 +89,44 @@ let part1 data=
         |>Seq.min
     }|>Seq.sum
 
-type joltageCheckResult=Overjoltage | JustRight | Underjoltage
+type joltageCheckResult=TooManyPresses | Overjoltage | JustRight | Underjoltage
 
 let calcJoltage bank joltage buttons currentMin=
-    let sums=joltage|>Array.length|>Array.zeroCreate
-
+    match currentMin with
+    | Some min when Array.sum bank>min -> None
+    | _ ->
     seq{
-        match currentMin with
-        | Some min when Array.sum bank>min -> None
-        | _ ->
-            for i in 0..Array.length bank-1 do
+        let sums=joltage|>Array.length|>Array.zeroCreate
+        for i in 0..Array.length bank-1 do
             let digit=bank|>Array.item i
             if digit<>0 then
                 let button=buttons|>Array.item i
                 for pos in 0..Array.length button-1 do
                     let bPos=button[pos]
                     let newDigit=sums[bPos]+digit
-                    if newDigit>joltage[bPos] then None
+                    let diff=joltage[bPos]-newDigit
+                    if diff<0 then None
                     sums[bPos]<-newDigit
         Some sums
     }|>Seq.item 0
 
-let rec incrementWithJoltage (bank:int array,currentMin:int option) step joltage buttons=
+let rec incrementWithJoltage (bank:int array,currentMin:int option) step maximums joltage buttons=
     if step>=(buttons|>Array.length) then None else
         bank[step]<-bank[step]+1
-        match calcJoltage bank joltage buttons currentMin with
+        match calcJoltage bank maximums buttons currentMin with
             | Some sums ->
+
                 if sums=joltage then
                     let result=Array.sum bank
-                    printfn "%A %i" bank result
+
+                    // printfn "%A" bank
+                    // printfn "%i" result
                     match currentMin with None -> Some result | Some oldMin -> Some(min oldMin result)
                 else
-                    incrementWithJoltage (bank,currentMin) 0 joltage buttons
+                    incrementWithJoltage (bank,currentMin) 0 maximums joltage buttons
             | None ->
                 bank[step]<-0
-                incrementWithJoltage (bank,currentMin) (step+1) joltage buttons
+                incrementWithJoltage (bank,currentMin) (step+1) maximums joltage buttons
 
 let part2 data=
     seq{
@@ -133,7 +136,7 @@ let part2 data=
             let bank=Array.zeroCreate buttons.Length
             let mutable currentMin=None
             while true do
-                currentMin<-incrementWithJoltage (bank,currentMin) 0 joltage buttons
+                currentMin<-incrementWithJoltage (bank,currentMin) 0 joltage joltage buttons
                 currentMin }
             |>Seq.takeWhile _.IsSome
             |>Seq.min
@@ -142,4 +145,4 @@ let part2 data=
 
 
 let Puzzle()=
-    part2 Day10Year2025Inputs.example
+    part2 Day10Year2025Inputs.data

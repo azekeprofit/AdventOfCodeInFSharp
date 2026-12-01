@@ -1,0 +1,8 @@
+[
+  {
+    "label": "Attach to process",
+    "adapter": "netcoredbg",
+    "request": "attach",
+    "processId": "$ZED_PICK_PID"
+  }
+]
