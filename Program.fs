@@ -1,1 +1,1 @@
-﻿printf $"{Day1Year2026.Puzzle()}"
+﻿printf $"{Day2Year2026.Puzzle()}"
