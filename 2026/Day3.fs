@@ -48,19 +48,15 @@ let part2 data=
                 x<-x+1
             y<-y+1 }|>Set.ofSeq
 
-    // printfn "%A" points
-
-
     let mutable checkedSquares=Set.empty<square>
     seq{
     for a in points do
     for b in points do
     if a>b then
-        for rotation in seq{1;-1} do
         let ax,ay=a
         let bx,by=b
-        let cx=ax+rotation*(by-ay)
-        let cy=ay+rotation*(ax-bx)
+        let cx=ax+(by-ay)
+        let cy=ay+(ax-bx)
         let c=cx,cy
         let d=cx+(bx-ax),cy+(by-ay)
         let square=[a; b; c; d]|>List.sort
