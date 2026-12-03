@@ -20,6 +20,7 @@
     <Compile Include="inputs\2025-10.fs" />
     <Compile Include="inputs\2026-1.fs" />
     <Compile Include="inputs\2026-2.fs" />
+    <Compile Include="inputs\2026-3.fs" />
     <Compile Include="2025\Day1.fs" />
     <Compile Include="2025\Day2.fs" />
     <Compile Include="2025\Day3.fs" />
@@ -32,6 +33,7 @@
     <Compile Include="2025\Day10.fs" />
     <Compile Include="2026\Day1.fs" />
     <Compile Include="2026\Day2.fs" />
+    <Compile Include="2026\Day3.fs" />
     <Compile Include="Program.fs" />
   </ItemGroup>
 

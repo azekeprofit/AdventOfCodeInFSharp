@@ -8,7 +8,7 @@ let parse (data:string)=
     for char in data do
     match sequence.IndexOf char with
     | -1 -> failwith "Incorrect input data"
-    |  _ as op -> op }
+    |  op -> op }
 
 let move (distance,current) op=
     match op-current with

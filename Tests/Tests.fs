@@ -253,3 +253,48 @@ let ``2026 day 2 part 2 example 8`` () =
 [<Fact>]
 let ``2026 day 2 part 2 data`` () =
     Assert.Equal(Day2Year2026.part2 Day2Year2026Inputs.data, 5833)
+
+
+[<Fact>]
+let ``2026 day 3 part 1 example 1`` () =
+    Assert.Equal(Day3Year2026.part1 Day3Year2026Inputs.example, 1)
+
+[<Fact>]
+let ``2026 day 3 part 1 example 2`` () =
+    Assert.Equal(Day3Year2026.part1 Day3Year2026Inputs.example2, 1)
+
+[<Fact>]
+let ``2026 day 3 part 1 example 3`` () =
+    Assert.Equal(Day3Year2026.part1 Day3Year2026Inputs.example3, 1)
+
+[<Fact>]
+let ``2026 day 3 part 1 example 4`` () =
+    Assert.Equal(Day3Year2026.part1 Day3Year2026Inputs.example4, 1)
+
+[<Fact>]
+let ``2026 day 3 part 1 example 5`` () =
+    Assert.Equal(Day3Year2026.part1 Day3Year2026Inputs.example5, 2)
+
+[<Fact>]
+let ``2026 day 3 part 1 example 6`` () =
+    Assert.Equal(Day3Year2026.part1 Day3Year2026Inputs.example6, 2)
+
+[<Fact>]
+let ``2026 day 3 part 1 example 7`` () =
+    Assert.Equal(Day3Year2026.part1 Day3Year2026Inputs.example7, 2)
+
+[<Fact>]
+let ``2026 day 3 part 1 example 8`` () =
+    Assert.Equal(Day3Year2026.part1 Day3Year2026Inputs.example8, 2)
+
+[<Fact>]
+let ``2026 day 3 part 1 example 9`` () =
+    Assert.Equal(Day3Year2026.part1 Day3Year2026Inputs.example9, 5)
+
+[<Fact>]
+let ``2026 day 3 part 1 example 10`` () =
+    Assert.Equal(Day3Year2026.part1 Day3Year2026Inputs.example10, 30)
+
+[<Fact>]
+let ``2026 day 3 part 1 data`` () =
+    Assert.Equal(Day3Year2026.part1 Day3Year2026Inputs.data, 288)
