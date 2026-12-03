@@ -4,15 +4,15 @@ open FSharpPlus
 type range=Range of bigint * bigint
 
 let ranges data=seq {
-    for line in String.split [| "," |] data do 
+    for line in String.split [| "," |] data do
         let ranges=String.split [|"-"|] line |> Seq.map tryParse|>Seq.toList
-        match ranges with 
+        match ranges with
             | Some s :: Some e :: [] -> Range(s, e)
             | _-> failwith "Incorrect range format" }
 
-let part1 data=seq { 
+let part1 data=seq {
         for Range(s,e) in ranges data do
-            for n in s..e do 
+            for n in s..e do
             let s=n.ToString()
             let len=s.Length
 
@@ -21,17 +21,17 @@ let part1 data=seq {
 
 let part2 data=seq {
        for Range(start,endd) in ranges data do
-            for n in start..endd do 
+            for n in start..endd do
                 let s=n.ToString()
                 let strSeq=String.toSeq s
                 let len=s.Length
 
-                let repeatedChunk=seq{ 
-                    for size in 1..len-1 do 
-                    if len%size=0 then 
+                let repeatedChunk=seq{
+                    for size in 1..len-1 do
+                    if len%size=0 then
                         let chunks=Seq.chunkBySize size strSeq
                         let first=chunks|>Seq.item 0
-                        if not (chunks|>Seq.exists (fun c -> c <> first)) 
+                        if chunks|>Seq.exists (fun c -> c <> first)|>not
                         then n    }|>Seq.truncate 1
                 yield! repeatedChunk
                 } |> Seq.sum
