@@ -1,8 +1,5 @@
 module Day3Year2026
 
-
-type square=Square of (int*int) * (int*int) * (int*int) * (int*int)
-
 let part1 data=
     let grid=
         Common.splitLines data
@@ -48,7 +45,7 @@ let part2 data=
                 x<-x+1
             y<-y+1 }|>Set.ofSeq
 
-    let mutable checkedSquares=Set.empty<square>
+    let mutable checkedSquares=Set.empty
     seq{
     for a in points do
     for b in points do
@@ -59,8 +56,8 @@ let part2 data=
         let cy=ay+(ax-bx)
         let c=cx,cy
         let d=cx+(bx-ax),cy+(by-ay)
-        let square=[a; b; c; d]|>List.sort
-        let sqTuple=Square(square[0],square[1],square[2],square[3])
+        let square=[|a; b; c; d|]|>Array.sort
+        let sqTuple=square[0],square[1],square[2],square[3]
         if points.Contains c
         && points.Contains d
         && checkedSquares.Contains sqTuple|>not then
