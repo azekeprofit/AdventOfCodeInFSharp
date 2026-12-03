@@ -45,7 +45,6 @@ let part2 data=
                 x<-x+1
             y<-y+1 }|>Set.ofSeq
 
-    let mutable checkedSquares=Set.empty
     seq{
     for a in points do
     for b in points do
@@ -56,15 +55,12 @@ let part2 data=
         let cy=ay+(ax-bx)
         let c=cx,cy
         let d=cx+(bx-ax),cy+(by-ay)
-        let square=[|a; b; c; d|]|>Array.sort
-        let sqTuple=square[0],square[1],square[2],square[3]
         if points.Contains c
-        && points.Contains d
-        && checkedSquares.Contains sqTuple|>not then
-            1y
-        checkedSquares<-checkedSquares.Add sqTuple
-        }
-    |>Seq.length
+        && points.Contains d then
+            let square= [|a; b; c; d|] |>Array.sort
+            square[0], square[1], square[2], square[3] }
+    |>Seq.fold (fun acc item->Set.add item acc) Set.empty
+    |>Set.count
 
 
 let Puzzle()=
