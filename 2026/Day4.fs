@@ -23,19 +23,16 @@ let reconsileChunks reconcileWith chunk=
     |>Seq.toArray
 
 
-let checkPattern line patternLen=
-    let pattern=
-        line
-        |>Seq.chunkBySize patternLen
-        |>Seq.fold reconsileChunks (Array.create patternLen Dot)
-
-    if pattern|>Array.exists _.IsUnreconsilable
-    then None
-    else Some pattern.Length
-
 let solve line=
-    seq{1..line|>String.length}
-    |>Seq.map (checkPattern line)
+    seq{
+    for patternLen in 1..line|>String.length do
+        seq{
+        let mutable state=Array.create patternLen Dot
+        for chunk in line|>Seq.chunkBySize patternLen do
+            state<-reconsileChunks state chunk
+            if state|>Array.exists _.IsUnreconsilable then None
+        Some state.Length }
+        |>Seq.item 0 }
     |>Seq.pick id
 
 let part1 data=
