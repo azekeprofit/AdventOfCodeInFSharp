@@ -30,7 +30,7 @@ let part2 data=seq {
                     for size in 1..len-1 do
                     if len%size=0 then
                         let chunks=Seq.chunkBySize size strSeq
-                        let first=chunks|>Seq.item 0
+                        let first=Seq.head chunks
                         if chunks|>Seq.exists (fun c -> c <> first)|>not
                         then n    }|>Seq.truncate 1
                 yield! repeatedChunk

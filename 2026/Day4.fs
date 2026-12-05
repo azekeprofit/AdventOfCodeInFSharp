@@ -31,8 +31,8 @@ let solve line=
         for chunk in line|>Seq.chunkBySize patternLen do
             state<-reconsileChunks state chunk
             if state|>Array.exists _.IsUnreconsilable then None
-        Some state.Length }
-        |>Seq.item 0 }
+        Some patternLen }
+        |>Seq.head }
     |>Seq.pick id
 
 let part1 data=

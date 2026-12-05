@@ -7,3 +7,9 @@ let splitBy delims text=
 
 let splitLines=splitBy [| "\r\n"; "\n"; "\r" |]
 let splitBySpaces=splitBy [| " " |]
+
+let wrap openBracket closeBracket inside token=
+    let len=String.length token
+    if token[0]<>openBracket then None
+    elif token[len-1]<>closeBracket then None
+    else Some(inside(token.Substring(1,len-2)))

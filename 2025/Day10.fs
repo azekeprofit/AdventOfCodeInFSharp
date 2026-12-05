@@ -2,12 +2,6 @@ module Day10Year2025
 open Common
 open FSharpPlus
 
-let wrap openBracket closeBracket inside token=
-    let len=String.length token
-    if token[0]<>openBracket then None
-    elif token[len-1]<>closeBracket then None
-    else Some(inside(token.Substring(1,len-2)))
-
 let (|ParseIndicators|)=
     wrap '[' ']' (Seq.map(function
             | '#' -> true
@@ -104,11 +98,10 @@ let calcJoltage bank joltage buttons currentMin=
                 for pos in 0..Array.length button-1 do
                     let bPos=button[pos]
                     let newDigit=sums[bPos]+digit
-                    let diff=joltage[bPos]-newDigit
-                    if diff<0 then None
+                    if joltage[bPos]<newDigit then None
                     sums[bPos]<-newDigit
         Some sums
-    }|>Seq.item 0
+    }|>Seq.head
 
 let rec incrementWithJoltage (bank:int array,currentMin:int option) step maximums joltage buttons=
     if step>=(buttons|>Array.length) then None else

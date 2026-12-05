@@ -62,7 +62,7 @@ let part1 data size=
 let part2 data=
     let points=cables data
     let connected, circuits=fold joinedCircuits (Map.empty,Map.empty) points
-    let lastGroup=circuits|>Map.values|>Seq.item 0
+    let lastGroup=circuits|>Map.values|>Seq.head
     let lastPoint=Seq.last lastGroup
     getX lastPoint*getX connected[lastPoint]
 
