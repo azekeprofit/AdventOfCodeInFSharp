@@ -53,8 +53,8 @@ let part1 data size=
         |>Seq.fold joinedCircuits (Map.empty,Map.empty)
         |>snd
         |>Map.values
-        |>Seq.distinct
         |>Seq.map _.Count
+        |>Seq.distinct
         |>Seq.sortDescending
         |>Seq.truncate 3
         |>Seq.reduce (*)

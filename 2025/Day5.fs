@@ -24,9 +24,9 @@ let parse data=
     let arr=Regex.Split(data, @"\n\r?\n\r?")
     if arr.Length<>2 then failwith "Incorrect input format"
     (parseRanges arr[0], parseIngredients arr[1])
-        
+
 let spoiled (Ingredient i) ranges=
-    ranges|>List.exists(function Range(s, e) -> s<=i && i<=e) 
+    ranges|>List.exists(function Range(s, e) -> s<=i && i<=e)
 
 let part1 data=
     let ranges,ingredients=parse data
@@ -45,17 +45,17 @@ let indexRanges ranges=
 [<TailCall>]
 let rec iter aligned (Range(s,e))=
     let intersection=indexRanges aligned
-                    |>Array.tryPick(function 
-                         |IndexedRange(a, b, i) when a<=s && s<=b && a<=e && e<=b -> Some(FullyEnvelops)
-                         |IndexedRange(a, b, i) when s<=a && a<=e && s<=b && b<=e -> Some(Intersection(s, e, i))
-                         |IndexedRange(a, b, i) when a<=s && s<=b -> Some(Intersection(a, max b e, i))
-                         |IndexedRange(a, b, i) when a<=e && e<=b -> Some(Intersection(min a s, b, i))
+                    |>Array.tryPick(function
+                         |IndexedRange(a, b, i) when a<=s && s<=b && a<=e && e<=b -> FullyEnvelops |>Some
+                         |IndexedRange(a, b, i) when s<=a && a<=e && s<=b && b<=e -> Intersection(s, e, i) |>Some
+                         |IndexedRange(a, b, i) when a<=s && s<=b -> Intersection(a, max b e, i) |>Some
+                         |IndexedRange(a, b, i) when a<=e && e<=b -> Intersection(min a s, b, i) |>Some
                          | _ -> None)
 
     match intersection with
         | Some FullyEnvelops -> aligned
         | None -> [| yield! aligned; yield Range(s,e) |]
-        | Some(Intersection(a,b,i)) -> 
+        | Some(Intersection(a,b,i)) ->
             let newAligned=aligned |> Array.removeAt i
             iter newAligned (Range(a,b))
 
@@ -64,7 +64,7 @@ let part2 data=
     let ranges,_=parse data
     let aligned=fold iter Array.empty ranges
     aligned |> Array.sumBy(function Range(s,e) -> e-s+1I)
-        
+
 
 let Puzzle()=
     part2 Day5Year2025Inputs.data

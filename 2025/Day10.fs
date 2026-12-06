@@ -114,7 +114,7 @@ let rec incrementWithJoltage (bank:int array,currentMin:int option) step maximum
 
                     // printfn "%A" bank
                     // printfn "%i" result
-                    match currentMin with None -> Some result | Some oldMin -> Some(min oldMin result)
+                    match currentMin with None -> Some result | Some oldMin -> min oldMin result |>Some
                 else
                     incrementWithJoltage (bank,currentMin) 0 maximums joltage buttons
             | None ->

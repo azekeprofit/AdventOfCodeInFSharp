@@ -359,8 +359,8 @@ let ``2026 day 4 part 2 data`` () =
 
 [<Fact>]
 let ``2026 day 5 part 1 example`` () =
-    Assert.Equal(Day5Year2026.part1 Day5Year2026Inputs.example, 4268)
+    Assert.Equal(Day5Year2026.part1 Day5Year2026Inputs.example, 4268UL)
 
 [<Fact>]
 let ``2026 day 5 part 1 data`` () =
-    Assert.Equal(Day5Year2026.part1 Day5Year2026Inputs.data, 23691)
+    Assert.Equal(Day5Year2026.part1 Day5Year2026Inputs.data, 23691UL)
