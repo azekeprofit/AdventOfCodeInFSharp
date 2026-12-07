@@ -63,23 +63,22 @@ let part1 data=
     |>Set.ofSeq
     |>Seq.sum
 
-let rec nextWithLimit value step ops maxN=
-    seq{
-    if value<=maxN then
+let rec nextWithLimit (value,set) step ops maxDepth maxN=
+    if value>maxN || step>maxDepth then set else
+        let mutable accumulator=set
         for op in 0..Array.length ops-1 do
+            accumulator<-
             match calc value (ops|>Array.item op) with
-            | Some nextValue when nextValue<maxN ->
-                yield nextValue
-                yield! nextWithLimit nextValue (step+1) ops maxN
-            | _ -> () }
+            | Some nextValue when nextValue<maxN && set|>Set.contains nextValue|>not ->
+                    nextWithLimit (nextValue,accumulator.Add nextValue) (step+1) ops maxDepth maxN
+            | _ -> accumulator
+        accumulator
 
 let part2 data=
     let ops=parseOps data
-
-    nextWithLimit 0UL 1 ops 10_000UL
-    |>Set.ofSeq
+    nextWithLimit (0UL,Set.empty) 1 ops 10000 10_000UL
     |>Seq.sum
 
 
 let Puzzle()=
-    part2 Day5Year2026Inputs.example
+    part2 Day5Year2026Inputs.data
