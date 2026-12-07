@@ -2,6 +2,12 @@ module Day10Year2025
 open Common
 open FSharpPlus
 
+let wrap openBracket closeBracket inside token=
+    let len=String.length token
+    if token[0]<>openBracket then None
+    elif token[len-1]<>closeBracket then None
+    else Some(inside(token.Substring(1,len-2)))
+
 let (|ParseIndicators|)=
     wrap '[' ']' (Seq.map(function
             | '#' -> true

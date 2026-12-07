@@ -34,7 +34,8 @@ let part2 data=
                 | '#' -> x,y
                 | _ -> failwith "Wrong input data"
                 x<-x+1
-            y<-y+1 }|>Set.ofSeq
+            y<-y+1 }
+        |>Set.ofSeq
 
     seq{
     for a in points do
@@ -50,7 +51,7 @@ let part2 data=
         && points.Contains d then
             let square= [|a; b; c; d|] |>Array.sort
             square[0], square[1], square[2], square[3] }
-    |>Seq.fold (fun acc item->Set.add item acc) Set.empty
+    |>Set.ofSeq
     |>Set.count
 
 

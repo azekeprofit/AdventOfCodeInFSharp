@@ -1,9 +1,7 @@
 module Day5Year2026
 open Common
 open FSharpPlus
-open Microsoft.FSharp.Core.Operators.Checked
-
-let (|Number|_|)=tryParse
+// open Microsoft.FSharp.Core.Operators.Checked
 
 type button=Append of int | Multi of int | Div of int | ReplaceDigit of char*char | Octal | Backspace
 
@@ -23,14 +21,14 @@ let parse=function
         | "bksp" -> Backspace
         | Number n -> Append n
         | Operation b -> b
-        | Arrow r-> r
+        | Arrow r -> r
         | _ -> failwith "Wrong input!"
 
 let parseOps data=
     let ops=
         splitBySpaces data
-        |>Seq.map(wrap '[' ']' parse)
-        |>Seq.choose id
+        |>Seq.map(wrap '[' ']')
+        |>Seq.choose(Option.map parse)
         |>Seq.toArray
     ops
 
