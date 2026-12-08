@@ -26,4 +26,4 @@ let (|CommaSeparatedNumbers|_|) s=
         |>Seq.choose tryParse<int>
         |>Seq.toArray
     if result.Length<>len then None
-    else Some(result, len)
+    else Some result
