@@ -1,14 +1,16 @@
 module Day6Year2026
 open Common
 open FSharpPlus
+open System.Collections.Generic
 
+type point=Point of int
 let parseLinks data=
     seq{
     for line in splitLines data do
     match line|>splitBy [|"-"|]|>Seq.toList with
     | [ Number first; CommaSeparatedNumbers seconds ] ->
         for second in seconds do
-            first,second
+            Point first,Point second
     | _ -> failwith " Wrong input data!" }
 
 let mapAddToSet map key item=
@@ -21,24 +23,81 @@ let mapAddToSet map key item=
 
 let connectBoth map (a,b)=mapAddToSet (mapAddToSet map a b) b a
 
-let rec insides layering depth links=
+let dig deeper=
+    seq{
+    for KeyValue(first,connections) in deeper do
+    for second in connections do
+    if deeper|>Map.containsKey second then
+        first,second }
+
+let rec insides links=
     let deeper=
         links
         |>Seq.fold connectBoth Map.empty
-        |>Map.filter(fun k v-> Set.count v=4)
+        |>Map.filter(fun k v-> v.Count=4)
 
     if deeper|>Map.count=1 then Map.keys deeper|>Seq.head
-    else seq{
-            for KeyValue(first,connections) in deeper do
-                layering depth first
-                for second in connections do
-                    if deeper|>Map.containsKey second then
-                        first,second }
-        |>insides layering (depth+1)
+    else dig deeper|>insides
 
 let part1 data=
     let links=parseLinks data
-    links|>insides (fun _->ignore) 0
+    insides links
+
+let fillCoords data=
+    let links=parseLinks data
+    let all=
+        links
+        |>Seq.fold connectBoth Map.empty
+
+    let deeper=
+        all
+        |>Map.filter(fun k v-> v.Count=4)
+
+    let corners=all|>Map.filter(fun k v->v.Count=2)|>Map.keys
+    let corner=Seq.head corners
+    let otherCorners=Seq.tail corners|>Set.ofSeq
+    let walls=all|>Map.filter(fun k v->v.Count=3)|>Map.keys|>Set.ofSeq
+    let coords=Dictionary<point,int*int>()
+    let y=0
+
+    let rec fillFirstRow x start=
+        seq{
+            yield start
+            coords[start]<-x,0
+            match all|>Map.tryFind start with
+            | Some pointsSet ->
+                match Set.intersect pointsSet walls|>Seq.filter(coords.ContainsKey>>not)|>Seq.tryHead with
+                | Some nextPoint ->
+                    yield! fillFirstRow (x+1) nextPoint
+                | None ->
+                    match Set.intersect pointsSet otherCorners|>Seq.tryHead with
+                    | Some lastCorner ->
+                        coords[lastCorner]<-x+1,0
+                        yield lastCorner
+                    | None -> ()
+            | None -> () }
+
+    let firstRow=corner|>fillFirstRow 0|>List.ofSeq
+
+    let rec fill y row=
+        if row|>List.isEmpty|>not then
+            [ for point in row do
+                let mutable x=0
+                match all[point]|>Set.filter(coords.ContainsKey>>not)|>Seq.tryHead with
+                | Some lowerCell ->
+                    lowerCell
+                    coords[lowerCell]<-x,y
+                    x<-x+1
+                | None -> () ]
+            |>fill (y+1)
+
+    fill 1 firstRow
+    coords
+
+
+let part2 data pointIds pointPos=
+    let coords=fillCoords data
+    printfn "%A" coords
 
 let Puzzle()=
-    part1 Day6Year2026Inputs.data
+    part2 Day6Year2026Inputs.example [1;2;3] Day6Year2026Inputs.pointsPosExample
