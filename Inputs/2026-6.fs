@@ -9,8 +9,8 @@ let example="7-8
 3-1
 8-3"
 
-let pointsPosExample=[[11;22];[10;22];[12;22]]
-let pointPos=[[47;30];[29;59];[56;35]]
+let pointsPosExample:(int*int) list=[(11 22);(10 22);(12 22)]
+let pointPos:(int*int) list=[(47 30);(29 59);(56 35)]
 
 let data="40-202
 511-340,1153

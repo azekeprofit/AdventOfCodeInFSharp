@@ -41,7 +41,8 @@ let rec insides links=
 
 let part1 data=
     let links=parseLinks data
-    insides links
+    let Point(id)=insides links
+    id
 
 let fillCoords data=
     let links=parseLinks data
@@ -49,16 +50,11 @@ let fillCoords data=
         links
         |>Seq.fold connectBoth Map.empty
 
-    let deeper=
-        all
-        |>Map.filter(fun k v-> v.Count=4)
-
     let corners=all|>Map.filter(fun k v->v.Count=2)|>Map.keys
     let corner=Seq.head corners
     let otherCorners=Seq.tail corners|>Set.ofSeq
     let walls=all|>Map.filter(fun k v->v.Count=3)|>Map.keys|>Set.ofSeq
     let coords=Dictionary<point,int*int>()
-    let y=0
 
     let rec fillFirstRow x start=
         seq{
@@ -95,9 +91,11 @@ let fillCoords data=
     coords
 
 
-let part2 data pointIds pointPos=
+let part2 data setId (posX,posY) targetPoint=
     let coords=fillCoords data
+    let setX,setY=coords[setId]
+    let x,y=if (posX>posY)=(setX>setY) then setX,setY else setY, setX
     printfn "%A" coords
 
 let Puzzle()=
-    part2 Day6Year2026Inputs.example [1;2;3] Day6Year2026Inputs.pointsPosExample
+    part2 Day6Year2026Inputs.example (Point 1) Day6Year2026Inputs.pointsPosExample[0] 2
