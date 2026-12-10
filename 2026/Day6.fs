@@ -77,8 +77,8 @@ let fillCoords data=
 
     let rec fill y row=
         if row|>List.isEmpty|>not then
-            [ for point in row do
-                let mutable x=0
+            [ let mutable x=0
+              for point in row do
                 match all[point]|>Set.filter(coords.ContainsKey>>not)|>Seq.tryHead with
                 | Some lowerCell ->
                     lowerCell
@@ -89,13 +89,29 @@ let fillCoords data=
 
     fill 1 firstRow
     coords
+let div a b=if b=0 then float 0 else float a/float b
 
 
-let part2 data setId (posX,posY) targetPoint=
+
+let part2 data points targetId=
     let coords=fillCoords data
-    let setX,setY=coords[setId]
-    let x,y=if (posX>posY)=(setX>setY) then setX,setY else setY, setX
-    printfn "%A" coords
+    let getTargetPointCoord (aX,aY) (bX,bY) x y=
+        let step=(aX-bX)/(x coords[Point 1]-x coords[Point 2])
+        let first=coords[Point 1]
+        let second=coords[Point 2]
+        let third=coords[Point 3]
+        let target=coords[Point targetId]
+        printfn "%A %A %A %A" first second third target
+        for i in 0..2 do
+            printf "(%i %i) " (points|>List.item i|>x) (points|>List.item i|>y)
+        printfn ""
+        aX+(x target-x first)*step,aY+(y target-y first)*step
+
+    let x,y=getTargetPointCoord (points|>List.item 0)  (points|>List.item 1) fst snd
+    ()
+
+
 
 let Puzzle()=
-    part2 Day6Year2026Inputs.example (Point 1) Day6Year2026Inputs.pointsPosExample[0] 2
+    part2 Day6Year2026Inputs.example Day6Year2026Inputs.pointsPosExample 7
+    part2 Day6Year2026Inputs.data Day6Year2026Inputs.pointPos 2026
