@@ -77,13 +77,11 @@ let fillCoords data=
 
     let rec fill y row=
         if row|>List.isEmpty|>not then
-            [ let mutable x=0
-              for point in row do
+            [ for x, point in Seq.indexed row do
                 match all[point]|>Set.filter(coords.ContainsKey>>not)|>Seq.tryHead with
                 | Some lowerCell ->
                     lowerCell
                     coords[lowerCell]<-x,y
-                    x<-x+1
                 | None -> () ]
             |>fill (y+1)
 

@@ -130,6 +130,19 @@ let rec incrementWithJoltage (bank:int array,currentMin:int option) step maximum
 let part2 data=
     seq{
     for _,buttons,joltage in parseLines data do
+
+        let indicators=
+            seq{
+            for i, button in buttons|>Seq.indexed do
+                for indicator in button do
+                    indicator, i
+            }|>Seq.groupBy fst
+            |> Seq.map (fun (key, group) ->
+                  key, group|>Seq.map snd|>Array.ofSeq)
+            |> Map.ofSeq
+
+
+        printfn "%A" indicators
         let result=
             seq{
             let bank=Array.zeroCreate buttons.Length
@@ -144,4 +157,4 @@ let part2 data=
 
 
 let Puzzle()=
-    part2 Day10Year2025Inputs.data
+    part2 Day10Year2025Inputs.example

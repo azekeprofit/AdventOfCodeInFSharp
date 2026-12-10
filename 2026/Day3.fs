@@ -24,17 +24,13 @@ let part1 data=
 
 let part2 data=
     let points=
-        let mutable y=0
         seq{
-        for row in Common.splitLines data do
-            let mutable x=0
-            for char in row do
+        for y, row in Common.splitLines data|>Seq.indexed do
+            for x, char in Seq.indexed row do
                 match char with
                 | '.' -> ()
-                | '#' -> x,y
-                | _ -> failwith "Wrong input data"
-                x<-x+1
-            y<-y+1 }
+                | '#' -> x+1,y+1
+                | _ -> failwith "Wrong input data" }
         |>Set.ofSeq
 
     seq{
