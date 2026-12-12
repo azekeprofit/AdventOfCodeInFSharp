@@ -28,13 +28,14 @@ let Button=wrap '(' ')' parseNumbers
 let Joltage=wrap '{' '}' parseNumbers
 
 let (|ButtonsAndJoltage|) rest=
-    let last=Seq.length(rest)-1
+    let last=Seq.length rest-1
     let items=rest|>Seq.choosei(fun i-> if i=last then Joltage else Button)
     let buttons=
         items
         |>Seq.take last
         |>Seq.map fst
         |>Seq.toArray
+
     buttons,Seq.last items
 
 
@@ -136,10 +137,8 @@ let part2 data=
             for i, button in buttons|>Seq.indexed do
                 for indicator in button do
                     indicator, i
-            }|>Seq.groupBy fst
-            |> Seq.map (fun (key, group) ->
-                  key, group|>Seq.map snd|>Array.ofSeq)
-            |> Map.ofSeq
+            }|>groupSeqIntoMap
+
 
 
         printfn "%A" indicators

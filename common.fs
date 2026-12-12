@@ -27,3 +27,10 @@ let (|CommaSeparatedNumbers|_|) s=
         |>Seq.toArray
     if result.Length<>len then None
     else Some result
+
+let groupSeqIntoMap seq=
+    seq
+    |>Seq.groupBy fst
+    |> Seq.map (fun (key, group) ->
+          key, group|>Seq.map snd|>Array.ofSeq)
+    |> Map.ofSeq
